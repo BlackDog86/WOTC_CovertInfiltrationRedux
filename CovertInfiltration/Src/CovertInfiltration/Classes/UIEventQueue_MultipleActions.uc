@@ -55,7 +55,7 @@ simulated function UpdateEventQueue(array<HQEvent> Events, bool bExpand, bool En
 	//`log("DETECTED IN STRATEGY MAP", bIsInStrategyMap, 'MultCovertActions');
 	//`log("List is expanded", bIsExpanded, 'MultCovertActions');
 
-	if (Events.Length > 0 && !bIsInStrategyMap || (`HQPRES.StrategyMap2D != none && `HQPRES.StrategyMap2D.m_eUIState != eSMS_Flight))
+	if (Events.Length > 0 && !bIsInStrategyMap || (`HQPRES.StrategyMap2D != none && (class'CHHelpers'.default.bShowEventQueueWhileFlying || `HQPRES.StrategyMap2D.m_eUIState != eSMS_Flight)))
 	{
 		if(bIsExpanded)
 		{
